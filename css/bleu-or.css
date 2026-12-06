@@ -485,3 +485,23 @@ button { font: inherit; color: inherit; }
 .galerie .rangee-avance span { background: var(--soleil); }
 .galerie :focus-visible { outline-color: var(--soleil); }
 .galerie .surtitre { color: var(--soleil); }
+
+/* ---------- Fond épuré : aplats unis et ornements floraux d'angle, ton sur ton ---------- */
+:root { --orn: clamp(110px, 33vw, 300px); }
+.section, .heros-texte, .pied {
+  background-repeat: no-repeat; background-size: var(--orn); background-position: left top, right bottom;
+}
+.heros-texte, .section.lieux, .section.pratique, .pied {
+  background-image: url(../media/ornements/champagne-hg.svg), url(../media/ornements/champagne-bd.svg);
+  background-color: var(--champagne);
+}
+.pied { background-color: var(--champagne-2); }
+.section.programme, .section.reponse, .section.livre {
+  background-image: url(../media/ornements/bleu-hg.svg), url(../media/ornements/bleu-bd.svg);
+  background-color: var(--papier);
+}
+.section.galerie {
+  background-image: url(../media/ornements/nuit-hg.svg), url(../media/ornements/nuit-bd.svg);
+  background-color: var(--nuit);
+}
+@media (min-width: 900px) { :root { --orn: 340px; } }
