@@ -1,0 +1,177 @@
+/* Enveloppe d'ouverture, commune aux versions État civil et Coutume.
+   Chaque version la teinte par ses variables (--env-*) sans toucher à ce fichier. */
+.pli {
+  --env-fond: #efe8d9;
+  --env-papier: #f4efe4;
+  --env-papier-ombre: #e3d9c4;
+  --env-doublure: #1f2e4a;
+  --env-motif: rgba(255, 255, 255, .08);
+  --env-cire: #1c2b47;
+  --env-cire-clair: #34486e;
+  --env-cire-sombre: #0f1830;
+  --env-encre: #1f2e4a;
+  --env-largeur: min(88vw, 560px);
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: var(--env-fond);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.pli[hidden] { display: none; }
+.pli, .pli * { box-sizing: border-box; }
+.pli-scene { display: grid; justify-items: center; gap: clamp(1.4rem, 5vh, 2.6rem); }
+
+.pli-env {
+  position: relative;
+  width: var(--env-largeur);
+  aspect-ratio: 1.42;
+  perspective: 1600px;
+  filter: drop-shadow(0 18px 28px rgba(31, 46, 74, .16));
+}
+.pli-dos, .pli-poche, .pli-rabat-face, .pli-rabat-doublure { position: absolute; inset: 0; }
+
+/* Dos : l'intérieur doublé que l'on voit quand le rabat s'ouvre */
+.pli-dos {
+  background:
+    repeating-linear-gradient(45deg, var(--env-motif) 0 1px, transparent 1px 9px),
+    var(--env-doublure);
+  border-radius: 6px;
+}
+
+/* La carte glissée dans l'enveloppe */
+.pli-carte {
+  position: absolute; left: 5%; right: 5%; bottom: 4%; height: 90%;
+  background: var(--env-papier);
+  border-radius: 3px;
+  display: grid; place-items: center; text-align: center;
+  padding: 8% 6%;
+  color: var(--env-encre);
+  z-index: 1;
+  transform-origin: 50% 50%;
+}
+
+/* Poche : les trois triangles avant (gauche, droite, bas) dessinés d'un seul tenant */
+.pli-poche {
+  z-index: 2;
+  background:
+    repeating-linear-gradient(0deg, rgba(31, 46, 74, .035) 0 1px, transparent 1px 5px),
+    var(--env-papier);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 6px 6px;
+}
+.pli-poche::before { /* ombre du rabat fermé : une bande sous ses deux bords */
+  content: ""; position: absolute; inset: 0;
+  background: var(--env-papier-ombre);
+  clip-path: polygon(0 0, 100% 0, 50% 64.5%);
+  transition: opacity .3s;
+}
+.pli-ouvre .pli-poche::before { opacity: 0; }
+.pli-poche::after { /* plis visibles des deux côtés */
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top right, transparent calc(50% - .6px), var(--env-papier-ombre) 50%, transparent calc(50% + .6px)) left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - .6px), var(--env-papier-ombre) 50%, transparent calc(50% + .6px)) right / 50% 100% no-repeat;
+}
+
+/* Rabat : triangle qui bascule autour de son bord supérieur */
+.pli-rabat {
+  position: absolute; left: 0; right: 0; top: 0; height: 60%;
+  z-index: 3;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.pli-rabat-face, .pli-rabat-doublure {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pli-rabat-face {
+  background:
+    repeating-linear-gradient(0deg, rgba(31, 46, 74, .035) 0 1px, transparent 1px 5px),
+    var(--env-papier);
+  border-radius: 6px 6px 0 0;
+}
+.pli-rabat-face::after { /* ombre portée du rabat sur la poche */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 70%, rgba(31, 46, 74, .07));
+}
+.pli-rabat-doublure {
+  transform: rotateX(180deg);
+  background:
+    repeating-linear-gradient(45deg, var(--env-motif) 0 1px, transparent 1px 9px),
+    var(--env-doublure);
+}
+
+/* Le cachet de cire : c'est le contrôle qui ouvre l'invitation */
+.pli-cachet {
+  --taille: clamp(78px, 21vw, 104px);
+  position: absolute; left: 50%; top: 60%;
+  width: var(--taille); height: var(--taille);
+  translate: -50% -50%;
+  z-index: 4;
+  border: 0; padding: 0; background: none; cursor: pointer;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.pli-cachet::before { /* zone de toucher élargie */
+  content: ""; position: absolute; inset: -22px; border-radius: 50%;
+}
+.cachet-moitie {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 38% 32%, var(--env-cire-clair), var(--env-cire) 46%, var(--env-cire-sombre) 100%);
+  box-shadow:
+    inset 0 0 0 calc(var(--taille) * .09) rgba(0, 0, 0, .12),
+    inset 2px 3px 6px rgba(255, 255, 255, .18),
+    0 3px 7px rgba(15, 24, 48, .35);
+  color: rgba(244, 239, 228, .82);
+  font-family: var(--police-script, "Pinyon Script", cursive);
+  font-size: calc(var(--taille) * .34);
+  line-height: 1;
+  text-shadow: -1px -1px 0 rgba(0, 0, 0, .35), 1px 1px 0 rgba(255, 255, 255, .12);
+}
+.cachet-moitie span { translate: 0 6%; white-space: nowrap; }
+/* La fissure : les deux moitiés sont la même empreinte, découpée le long d'une ligne brisée */
+.cachet-moitie.g { clip-path: polygon(0 0, 52% 0, 46% 18%, 56% 34%, 44% 52%, 55% 70%, 47% 86%, 51% 100%, 0 100%); }
+.cachet-moitie.d { clip-path: polygon(52% 0, 100% 0, 100% 100%, 51% 100%, 47% 86%, 55% 70%, 44% 52%, 56% 34%, 46% 18%); }
+.cachet-fissure {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible;
+}
+.cachet-fissure path {
+  fill: none; stroke: rgba(8, 12, 24, .85); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 120; stroke-dashoffset: 120;
+}
+.pli-cachet:focus-visible { outline: 2px solid var(--env-encre); outline-offset: 10px; }
+@media (hover: hover) {
+  .pli-cachet:hover .cachet-moitie { scale: 1.03; transition: scale .4s cubic-bezier(.2, .8, .2, 1); }
+}
+.eclat {
+  position: absolute; width: 9px; height: 7px; z-index: 5;
+  background: var(--env-cire);
+  clip-path: polygon(0 30%, 60% 0, 100% 55%, 40% 100%);
+  pointer-events: none;
+}
+
+.pli-consigne {
+  font-family: var(--police-texte, Georgia, serif);
+  font-style: italic;
+  font-size: clamp(.98rem, 3.6vw, 1.12rem);
+  color: var(--env-encre);
+  letter-spacing: .01em;
+  margin: 0;
+}
+.pli-adresse {
+  font-family: var(--police-texte, Georgia, serif);
+  font-variant: small-caps;
+  letter-spacing: .18em;
+  font-size: .82rem;
+  color: var(--env-encre);
+  opacity: .78;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pli-cachet:hover .cachet-moitie { scale: 1; }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Liste de mariage · Claude Ophélie &amp; Ludovic</title>
+<meta name="description" content="La liste de mariage de Claude Ophélie et Ludovic : choisissez un présent encore disponible.">
+<meta name="theme-color" content="#f7f5ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c39a2e'/%3E%3Ctext x='32' y='41' font-family='Georgia' font-style='italic' font-size='24' fill='%230a2a78' text-anchor='middle'%3ECL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bleu-or.css">
+<link rel="stylesheet" href="css/liste.css">
+</head>
+<body class="page-liste">
+
+<header class="entete">
+  <a class="monogramme" href="index.html?ouvert" aria-label="Retour à l'invitation">C<span>·</span>L</a>
+  <a class="retour" href="index.html?ouvert#cadeaux" data-objet>
+    <span class="retour-rabat" aria-hidden="true"></span>
+    <span class="retour-texte">L'invitation</span>
+  </a>
+</header>
+
+<main>
+  <section class="liste-tete">
+    <p class="surtitre">Liste de présents</p>
+    <h1>Notre liste de mariage</h1>
+    <p class="section-chapeau">Vous souhaitez nous offrir un présent ? Merci du fond du cœur. Voici ce que nous aimerions voir prendre place dans notre foyer.</p>
+    <p class="demo-bandeau" data-demo hidden>Aperçu avec des articles d'exemple : la vraie liste sera fournie par les mariés.</p>
+    <ol class="etapes">
+      <li><span class="etape-num" aria-hidden="true">1</span><p><b>Choisissez</b> un présent encore disponible ci-dessous.</p></li>
+      <li><span class="etape-num" aria-hidden="true">2</span><p><b>Remettez-le</b> d'un geste : l'étiquette ouvre un message WhatsApp aux mariés.</p></li>
+      <li><span class="etape-num" aria-hidden="true">3</span><p><b>Il est alors marqué « offert »</b> ici, pour éviter les doublons.</p></li>
+    </ol>
+  </section>
+
+  <section class="liste-corps" aria-label="Les présents">
+    <div class="outils" data-outils>
+      <div class="onglets" data-onglets role="group" aria-label="Filtrer les présents"></div>
+      <label class="champ champ-court tri">
+        <span>Classer</span>
+        <select data-tri>
+          <option value="categorie">Par catégorie</option>
+          <option value="asc">Prix croissant</option>
+          <option value="desc">Prix décroissant</option>
+        </select>
+      </label>
+    </div>
+    <p class="compteur" data-compteur aria-live="polite"></p>
+    <div class="grille" data-grille></div>
+
+    <div class="liste-vide" data-vide hidden>
+      <p class="vide-tampon" aria-hidden="true">En préparation</p>
+      <h2>La liste s'ouvrira très bientôt</h2>
+      <p>Les mariés y réunissent leurs envies. Elle sera disponible ici avant la fête ; votre présence, en attendant, reste leur plus beau présent.</p>
+    </div>
+  </section>
+
+  <section class="section autrement" data-autrement hidden>
+    <header class="section-tete">
+      <p class="surtitre">Autrement</p>
+      <h2>Vous préférez participer autrement ?</h2>
+      <p class="section-chapeau">Vous pouvez aussi nous soutenir par mobile money. Votre présence reste le plus beau des présents.</p>
+    </header>
+    <div class="cartes-visite" data-numeros></div>
+  </section>
+</main>
+
+<footer class="pied">
+  <p class="pied-mono">C<span>·</span>L</p>
+  <p>Claude Ophélie &amp; Ludovic · 26 · 12 · 2026</p>
+  <p class="pied-signature">Invitation créée par Mayi Expériences</p>
+</footer>
+
+<script type="module" src="js/liste.js"></script>
+</body>
+</html>

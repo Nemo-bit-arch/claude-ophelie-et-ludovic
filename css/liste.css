@@ -1,0 +1,119 @@
+/* Liste de mariage : feuillets, onglets de classeur, fiches de répertoire, étiquettes-cadeaux, sceau « offert ».
+   Aucune photographie : le papier et le texte portent la page. */
+.page-liste .entete { align-items: center; }
+.page-liste main { padding-top: 5.2rem; }
+
+/* Retour : un petit pli d'enveloppe */
+.retour {
+  position: relative; display: grid; place-items: end center; text-decoration: none; color: var(--encre);
+  width: 7.4rem; height: 3.1rem; background: var(--papier-2); border: 1px solid var(--papier-3);
+  transition: transform .4s var(--courbe);
+}
+.retour-rabat {
+  position: absolute; inset: 0 0 auto 0; height: 58%; background: var(--papier-3);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .45s var(--courbe);
+}
+.retour-texte { position: relative; padding-bottom: .35rem; font-family: var(--police-titre); font-style: italic; font-size: .95rem; }
+.retour.ouverte .retour-rabat { transform: scaleY(-.7); }
+.retour.ouverte { transform: translateY(2px); }
+
+/* En-tête de la page */
+.liste-tete { text-align: center; padding: clamp(1.6rem, 6vw, 3rem) var(--marge) clamp(1.4rem, 5vw, 2.4rem); display: grid; gap: .8rem; justify-items: center;
+  background-image: repeating-linear-gradient(0deg, rgba(10, 42, 120, .028) 0 1px, transparent 1px 6px); }
+.liste-tete h1 { font-family: var(--police-titre); font-size: clamp(2.3rem, 9.6vw, 4rem); line-height: 1.05; }
+.liste-tete .section-chapeau { max-width: 34rem; }
+.demo-bandeau { font-variant: small-caps; letter-spacing: .1em; font-size: .86rem; color: var(--cuivre); border: 1px dashed var(--cuivre); padding: .35rem .9rem; }
+
+/* Les trois feuillets numérotés */
+.etapes { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .9rem; width: min(100%, 62rem); counter-reset: etape; }
+.etapes li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; text-align: left;
+  background: #fcfbf6; border: 1px solid var(--papier-3); padding: 1rem 1.2rem; box-shadow: 0 6px 14px rgba(10, 42, 120, .06); }
+.etape-num { font-family: var(--police-script); font-size: 3rem; line-height: 1; color: var(--cuivre); min-width: 1.2ch; text-align: center; }
+.etapes p { color: var(--encre-2); }
+.etapes b { font-weight: 500; color: var(--encre); }
+@media (min-width: 760px) { .etapes { grid-template-columns: repeat(3, 1fr); } }
+
+/* Onglets de classeur (filtres) */
+.liste-corps { padding: 1rem var(--marge) clamp(3rem, 10vw, 5rem); max-width: 78rem; margin: 0 auto; }
+.outils { display: grid; gap: 1rem; align-items: end; margin-bottom: 1rem; }
+.outils[hidden], .grille[hidden], .compteur[hidden] { display: none; }
+.onglets { display: flex; flex-wrap: wrap; gap: .45rem .35rem; border-bottom: 2px solid var(--encre); padding-top: .4rem; }
+.onglet-classeur {
+  position: relative; border: 1px solid var(--papier-3); border-bottom: 0; background: var(--papier-2); color: var(--encre-2); cursor: pointer;
+  padding: .55rem 1rem .5rem; min-height: 44px; font-variant: small-caps; letter-spacing: .12em; font-size: .86rem;
+  border-radius: 10px 10px 0 0; translate: 0 2px; transition: translate .3s var(--courbe), background .3s, color .3s;
+}
+.onglet-classeur.ouverte { translate: 0 -2px; }
+.onglet-classeur[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); translate: 0 0; }
+.onglet-classeur[aria-pressed="true"]::after { /* un liseré d'or sur l'onglet actif */
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; background: var(--cuivre-clair);
+}
+.tri { max-width: 14rem; }
+.compteur { color: var(--encre-douce); font-style: italic; margin-bottom: 1.2rem; }
+@media (min-width: 760px) { .outils { grid-template-columns: 1fr auto; } }
+
+/* Fiches de répertoire */
+.grille { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .grille { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .grille { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1180px) { .grille { grid-template-columns: repeat(4, 1fr); } }
+.fiche {
+  position: relative; display: grid; align-content: start; gap: .35rem; padding: 1.2rem 1.2rem 1.3rem;
+  background: #fcfbf6; border: 1px solid var(--papier-3); box-shadow: 0 8px 18px rgba(10, 42, 120, .07);
+}
+.fiche::before { /* le coin supérieur d'une fiche cartonnée */
+  content: ""; position: absolute; top: -1px; right: -1px; width: 22px; height: 22px;
+  background: linear-gradient(225deg, var(--papier) 50%, var(--papier-3) 50%);
+}
+.fiche-categorie { font-variant: small-caps; letter-spacing: .16em; font-size: .78rem; color: var(--cuivre); }
+.fiche h3 { font-family: var(--police-titre); font-size: 1.35rem; line-height: 1.2; min-height: 2.4em; }
+.fiche-prix { font-family: var(--police-titre); font-size: 1.5rem; color: var(--encre); font-variant-numeric: lining-nums; }
+.fiche-ref { font-size: .82rem; color: var(--encre-douce); }
+.fiche-reste { font-size: .86rem; color: var(--encre-2); font-style: italic; }
+.fiche.offerte { background: var(--papier-2); }
+.fiche.offerte h3, .fiche.offerte .fiche-prix { color: var(--encre-douce); }
+.fiche-offert { display: flex; align-items: center; gap: .8rem; margin-top: .9rem; font-style: italic; color: var(--encre-2); }
+
+/* Objet : l'étiquette-cadeau, avec son œillet et sa ficelle */
+.cadeau-etiquette {
+  position: relative; justify-self: start; display: inline-flex; align-items: center; gap: .7rem; margin-top: .9rem; min-height: 48px;
+  padding: .55rem 1.3rem .55rem 1rem; background: var(--encre); color: var(--papier); text-decoration: none;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); transform-origin: 0 50%;
+  transition: transform .45s var(--courbe), background .3s;
+}
+.cadeau-etiquette::after { /* la ficelle d'or */
+  content: ""; position: absolute; left: 6px; top: 50%; width: 22px; height: 1px; background: var(--cuivre-clair); transform-origin: left; rotate: -14deg;
+}
+.cadeau-oeillet { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--cuivre-clair); background: var(--papier); flex: none; margin-left: .35rem; }
+.cadeau-texte { display: grid; font-family: var(--police-titre); font-style: italic; font-size: 1.12rem; line-height: 1.15; }
+.cadeau-texte small { font-family: var(--police-texte); font-style: normal; font-variant: small-caps; letter-spacing: .12em; font-size: .74rem; color: var(--cuivre-clair); }
+.cadeau-etiquette.ouverte { transform: rotate(-5deg) translateY(-2px); }
+
+/* Objet : le sceau « offert » */
+.sceau-offert {
+  display: grid; place-items: center; width: 3.4rem; height: 3.4rem; flex: none; text-align: center; line-height: 1.05;
+  font-family: var(--police-script); font-size: 1.05rem; color: rgba(72, 48, 4, .85);
+  border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 38% 32%, #ecd078, #c39a2e 46%, #7a5a0a 100%);
+  box-shadow: inset 2px 3px 6px rgba(255, 255, 255, .25), 0 2px 5px rgba(10, 42, 120, .3); rotate: -8deg;
+}
+
+/* Liste en préparation */
+.liste-vide { max-width: 34rem; margin: 2rem auto; text-align: center; display: grid; gap: .8rem; justify-items: center; padding: 2.4rem 1.4rem;
+  background: #fcfbf6; border: 1px solid var(--papier-3); }
+.liste-vide[hidden] { display: none; }
+.liste-vide h2 { font-family: var(--police-titre); font-size: 1.8rem; }
+.liste-vide p:not(.vide-tampon) { color: var(--encre-2); }
+.vide-tampon { font-variant: small-caps; letter-spacing: .2em; font-size: .9rem; color: var(--encre); border: 3px double var(--encre); padding: .3rem .9rem; rotate: -4deg; }
+
+.autrement[hidden] { display: none; }
+.autrement .cartes-visite { display: grid; gap: 1.2rem; max-width: 52rem; margin: 0 auto; }
+@media (min-width: 640px) { .autrement .cartes-visite { grid-template-columns: repeat(2, 1fr); } }
+.autrement .carte-visite { cursor: pointer; font: inherit; text-align: left; }
+
+/* Lien vers la liste depuis l'invitation */
+.cadeaux-bloc { display: grid; gap: 1.6rem; justify-items: center; text-align: center; }
+
+/* Page liste : l'en-tête reste lisible au-dessus des fiches qui défilent */
+.page-liste .entete { background: rgba(247, 245, 238, .97); border-bottom: 1px solid var(--papier-3); padding-bottom: .5rem; }
+.page-liste .monogramme { border: 0; background: none; }
