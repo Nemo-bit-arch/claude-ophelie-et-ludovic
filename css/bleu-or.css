@@ -2,9 +2,9 @@
    Papier vergé ivoire, encre bleu roi, or. Chaque contrôle est un objet du bureau de l'officier
    d'état civil : plume, tampon, étiquette, tirage, signature, signet, carte de visite, disque. */
 :root {
-  --papier: #f7f5ee;
-  --papier-2: #e9edf5;
-  --papier-3: #d7e0ef;
+  --papier: #eef3fc;
+  --papier-2: #e1e9f8;
+  --papier-3: #c9d6ee;
   --encre: #0a2a78;
   --encre-2: #27479a;
   --encre-douce: #4a5a85;
@@ -40,7 +40,7 @@ button { font: inherit; color: inherit; }
 
 /* Papier vergé : les lignes fines de la feuille, à peine visibles */
 .section, .heros-texte, .pied {
-  background-image: repeating-linear-gradient(0deg, rgba(10, 42, 120, .028) 0 1px, transparent 1px 6px);
+  background-image: repeating-linear-gradient(0deg, rgba(195, 154, 46, .11) 0 1px, transparent 1px 6px);
 }
 
 /* ---------- Enveloppe : teintes de la version ---------- */
