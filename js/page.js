@@ -98,11 +98,11 @@ document.querySelector('[data-agenda]')?.addEventListener('click', e => {
   b.classList.add('frappe');
   const horodatage = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
   const evenement = (cle, e, titre, description) => [
-    'BEGIN:VEVENT', `UID:mariage-${cle}-${e.debut}@mayi`, `DTSTAMP:${horodatage}`,
+    'BEGIN:VEVENT', `UID:mariage-${cle}-${e.debut}@invitation`, `DTSTAMP:${horodatage}`,
     `DTSTART:${e.debut}`, `DTEND:${e.fin}`, `SUMMARY:${titre}`, `LOCATION:${e.lieu}`,
     `DESCRIPTION:${description}`, 'END:VEVENT'];
   const ics = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mayi Experiences//Invitation//FR',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitation//FR',
     ...evenement('mairie', COUPLE.mairie, `Mariage civil de ${COUPLE.noms}`,
       "Accueil des invités de 15 h 15 à 15 h 45\\, arrivée du marié à 16 h\\, de la mariée à 16 h 16."),
     ...evenement('soiree', COUPLE.soiree, `Soirée de mariage de ${COUPLE.noms}`, 'Soirée à partir de 19 h 19.'),
