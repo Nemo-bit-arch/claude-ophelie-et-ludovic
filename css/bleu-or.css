@@ -466,3 +466,22 @@ button { font: inherit; color: inherit; }
 /* Livre d'or : page blanche tant qu'aucun mot n'est écrit */
 .mot-vide { border-left-style: dashed; }
 .mot-vide p { text-align: center; }
+
+/* ---------- Les trois couleurs de la journée : bleu roi, or, jaune soleil ----------
+   Les sections alternent papier bleu, papier champagne doré et nuit bleu roi ; un double filet d'or les sépare. */
+:root { --champagne: #f6ebc6; --champagne-2: #f0dfa5; --soleil: #f2c230; --nuit: #0a2a78; }
+.section, .pied { border-top: 4px double var(--cuivre-clair); }
+.heros-texte, .section.lieux, .section.pratique {
+  background-color: var(--champagne);
+  background-image: repeating-linear-gradient(0deg, rgba(160, 118, 20, .17) 0 1px, transparent 1px 6px);
+}
+.section.programme, .section.reponse, .section.livre { background-color: var(--papier); }
+.section-tete h2::after { content: ""; display: block; width: 3.2rem; height: 3px; margin: .7rem auto 0; background: var(--soleil); }
+.pied { background-color: var(--champagne-2); background-image: repeating-linear-gradient(0deg, rgba(160, 118, 20, .17) 0 1px, transparent 1px 6px); }
+.section.galerie { background-color: var(--nuit); background-image: none; border-top-color: var(--soleil); }
+.galerie .section-tete h2 { color: #fbf3d6; }
+.galerie .section-chapeau { color: #e7d9a6; }
+.galerie .rangee-avance { background: rgba(251, 243, 214, .25); }
+.galerie .rangee-avance span { background: var(--soleil); }
+.galerie :focus-visible { outline-color: var(--soleil); }
+.galerie .surtitre { color: var(--soleil); }
